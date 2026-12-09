@@ -2,7 +2,7 @@
 window.POISE = {
   H: 22411,
   slices: [0, 1, 6, 7, 8, 12, 13, 14].map(i => ({
-    y: i * 1200, h: 1200, src: `assets/bg/s${String(i).padStart(2, '0')}.jpg`
+    y: i * 1200, h: 1200, src: `bg/s${String(i).padStart(2, '0')}.jpg`
   })),
   /* [x,y,w,h,align,opacity,[[text,family,weight,size,color,letterSpacing%,lineHeight(%|0=auto)]...]] */
   texts: [

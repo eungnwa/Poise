@@ -51,7 +51,7 @@ const onEnter = (node, fn, th = .35) => new IntersectionObserver((es, o) => es.f
 const B1 = band(0, 2658);
 { // 히어로: 사진이 어두워지면서 POISE 로고만 떠오름 (Figma 히어로 위치 그대로)
   const h = el('div', 'hero', {}, B1); B1.insertBefore(h, B1.querySelector('.t'));
-  h.innerHTML = '<img src="assets/showing/hero.webp" alt=""><i class="dim"></i><h1 class="logo"><img src="assets/showing/hero-wordmark.svg" alt="POISE"></h1>';
+  h.innerHTML = '<img src="showing/hero.webp" alt=""><i class="dim"></i><h1 class="logo"><img src="showing/hero-wordmark.svg" alt="POISE"></h1>';
   const go = () => requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('on')));
   const im = h.querySelector('img'); im.complete ? go() : im.addEventListener('load', go);
 }
@@ -60,12 +60,12 @@ const B1 = band(0, 2658);
   stats.type = 'button';
   stats.setAttribute('aria-label', '통계 그래프 다시 재생. 페달 오조작 88.2%, 60세 이상 운전자 70.5%');
   const base = el('img', 'stat-base', {}, stats);
-  base.src = 'assets/ui/stats/empty.jpg';
+  base.src = 'ui/stats/empty.jpg';
   base.alt = '';
   const bars = [[156, 318.3544], [430, 254.6737]].map(([top, width]) => {
     const bar = el('span', 'stat-bar', { top: px(top), width: px(width) }, stats);
     const fill = el('img', '', { left: px(-32), top: px(-top) }, bar);
-    fill.src = 'assets/ui/stats/full.jpg';
+    fill.src = 'ui/stats/full.jpg';
     fill.alt = '';
     return bar;
   });
@@ -84,7 +84,7 @@ const B1 = band(0, 2658);
   stats.addEventListener('click', () => { played = true; play(); });
 }
 { // 의무화 다이얼: 글은 바뀌고, 초록 게이지는 코드로 차오름 (자동 전환 + 클릭)
-  const d = states(B1, 1304, 1856, 425, 520, [0, 1, 2].map(i => `assets/ui/dial/b${i}.jpg`));
+  const d = states(B1, 1304, 1856, 425, 520, [0, 1, 2].map(i => `ui/dial/b${i}.jpg`));
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 425 520'); svg.setAttribute('class', 'dialsvg'); d.append(svg);
   svg.innerHTML = '<path fill="#56713f"/><rect width="2" height="22" transform="matrix(-0.674,-0.739,0.739,-0.674,289.053,378.022)"/>';
@@ -122,7 +122,7 @@ const PV = el('div', 'view', {}, P);
 const scenes = scenesY.map((y, i) => {
   const scene = el('div', 'scene' + (i ? '' : ' on'), {}, PV);
   const still = el('img', 'pstill' + (i === 3 ? ' pedal' : ''), {}, scene);
-  still.src = `assets/showing/problem-${['wall', 'lurch', 'driver', 'pedal'][i]}.webp`;
+  still.src = `showing/problem-${['wall', 'lurch', 'driver', 'pedal'][i]}.webp`;
   still.alt = '';
   el('div', 'pshade', {}, scene);
   paint(scene, y, y + 1080);
@@ -138,7 +138,7 @@ const VID = [
   const sc = scenes[i];
   const v = document.createElement('video');
   Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: !!o.loop, poster: sc.querySelector('.pstill').src });
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.className = 'pvid'; v.src = `assets/video/${o.src}.mp4`;
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.className = 'pvid'; v.src = `video/${o.src}.mp4`;
   sc.insertBefore(v, sc.querySelector('.pshade'));
   if (o.to) { const chk = () => { if (v.currentTime >= o.to) v.pause(); else if (!v.paused) requestAnimationFrame(chk); }; v.addEventListener('play', () => requestAnimationFrame(chk)); }
   return { v, o };
@@ -153,7 +153,7 @@ new IntersectionObserver(es => { if (es[0].isIntersecting) playScene(pIdx); else
 const B2Y = 6978, B2 = band(B2Y, 13661);
 { // 페르소나 카드: 카드는 그대로, 안의 내용만 바뀜 (자동 · 스와이프 · 클릭)
   const c = el('div', 'carousel', { left: px(1196), top: px(7283 - B2Y), width: px(422), height: px(294) }, B2);
-  const ims = ['1', '2'].map((n, k) => { const im = el('img', k ? '' : 'on', {}, c); im.src = `assets/ui/persona/${n}.jpg`; im.alt = ''; return im; });
+  const ims = ['1', '2'].map((n, k) => { const im = el('img', k ? '' : 'on', {}, c); im.src = `ui/persona/${n}.jpg`; im.alt = ''; return im; });
   let i = 0, t, x0 = null, dx = 0;
   const go = j => { i = (j + 2) % 2; ims.forEach((im, k) => im.classList.toggle('on', k === i)); clearTimeout(t); t = setTimeout(() => go(i + 1), i ? 7000 : 6000); };
   c.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); });
@@ -178,7 +178,7 @@ const B2Y = 6978, B2 = band(B2Y, 13661);
       left: px(x), top: px(y), transitionDelay: isPoise ? `${(index - 3) * .14}s` : ''
     }, g);
     const img = el('img', '', {}, card);
-    img.src = `assets/showing/${icon}.svg`;
+    img.src = `showing/${icon}.svg`;
     img.alt = '';
     const copy = el('div', 'gap-copy', {}, card);
     el('h3', '', {}, copy).textContent = title;
@@ -191,7 +191,7 @@ const B2Y = 6978, B2 = band(B2Y, 13661);
 }
 { // 로고 모션: 선 → 점 → 채움 → 로고, 끝나면 파동(코드)과 설명이 나타남. 클릭하면 다시 재생
   const top = 9340 - B2Y;
-  const L = states(B2, 0, top, 1920, 1080, [1, 2, 3, 4, 5, 6].map(n => `assets/ui/logo/${n}.jpg`), 'fast');
+  const L = states(B2, 0, top, 1920, 1080, [1, 2, 3, 4, 5, 6].map(n => `ui/logo/${n}.jpg`), 'fast');
   const R = el('div', 'ripples', { top: px(top), height: px(1800) }, B2);
   // Figma 'Ripple · from symbol'처럼 로고 아래로 퍼지는 반원(그릇 모양) 물결
   const NS = 'http://www.w3.org/2000/svg', N = 9, PERIOD = 10;
@@ -254,7 +254,7 @@ const B2Y = 6978, B2 = band(B2Y, 13661);
   labels.forEach((label, i) => {
     const icon = el('div', '', {}, grid);
     const img = el('img', '', {}, icon);
-    img.src = `assets/showing/style-icon-${i}.svg`;
+    img.src = `showing/style-icon-${i}.svg`;
     img.alt = '';
     el('span', '', {}, icon).textContent = label;
   });
@@ -280,9 +280,9 @@ const CL = [
 ];
 const C = el('section', 'sticky-band', { height: px(1080 * CL.length) }, page);
 const CV = el('div', 'view', {}, C);
-const cBase = states(CV, 0, 0, 1920, 1080, CL.map(s => `assets/ui/cluster/${s.base}.jpg`), 'fast');
+const cBase = states(CV, 0, 0, 1920, 1080, CL.map(s => `ui/cluster/${s.base}.jpg`), 'fast');
 const stripNames = ['brake2', 'hold0', 'hold25', 'hold50', 'hold75', 'calm0'];
-const cStrip = states(CV, 60, 580, 1800, 275, stripNames.map(n => `assets/ui/cluster/${n}.png`), 'fast');
+const cStrip = states(CV, 60, 580, 1800, 275, stripNames.map(n => `ui/cluster/${n}.png`), 'fast');
 cStrip.show(-1);
 // 화면이 1080보다 낮으면 계기판·탭이 잘리지 않게 고정 위치를 위로 당김 (제목~탭 영역을 화면 가운데에)
 const cTop = () => { const z = parseFloat(page.style.zoom) || 1, vh = innerHeight / z; return Math.max(Math.min(0, vh / 2 - 570), vh - 1080); };
@@ -294,17 +294,17 @@ const B3Y = 14741, B3 = band(B3Y, D.H);
 {
   const tile = el('div', 'bento-driver abs', { left: px(970), top: px(14855 - B3Y) }, B3);
   const photo = el('img', 'bento-photo', {}, tile);
-  photo.src = 'assets/showing/bento-driver.webp';
+  photo.src = 'showing/bento-driver.webp';
   photo.alt = '';
   const card = el('button', 'bento-notice', {}, tile);
   card.type = 'button';
-  card.innerHTML = '<span>지난 PMSA 개입 기록</span><strong>차가 가속을 막았어요</strong><span class="bento-meta"><span>10월 17일 오후 2:32</span><span>주차장</span><img src="assets/showing/bento-arrow.svg" alt=""></span>';
+  card.innerHTML = '<span>지난 PMSA 개입 기록</span><strong>차가 가속을 막았어요</strong><span class="bento-meta"><span>10월 17일 오후 2:32</span><span>주차장</span><img src="showing/bento-arrow.svg" alt=""></span>';
   card.addEventListener('click', () => open('detail'));
 }
 
 { // Record: 토글(기록 / 기록 상세) + 카드 호버
   const R = el('div', 'rec abs', { left: px(81), top: px(17629 - B3Y), width: px(1758), height: px(901) }, B3);
-  const views = { list: [0, 1, 2, 3].map(i => `assets/ui/rec/list${i}.jpg`), detail: [0, 1, 2, 3].map(i => `assets/ui/rec/detail${i}.jpg`) };
+  const views = { list: [0, 1, 2, 3].map(i => `ui/rec/list${i}.jpg`), detail: [0, 1, 2, 3].map(i => `ui/rec/detail${i}.jpg`) };
   const S = states(R, 0, 0, 1758, 901, [...views.list, ...views.detail], 'fast');
   let v = 'list';
   const show = i => { S.show((v === 'list' ? 0 : 4) + i); R.dispatchEvent(new CustomEvent('st', { detail: { v, i } })); };
@@ -346,7 +346,7 @@ function proto(scr, start, opt = {}) {
   const view = $('.view', scr), sb = $('.sb', scr), tabs = $$('.tab button', scr);
   const render = key => {
     const s = SCREENS[key];
-    view.innerHTML = `<div class="content"><img src="assets/app/${key}.jpg" alt="">${s.hs.map(([x, y, w, h, to]) => `<button class="hs" data-go="${to}" style="left:${x / 4.02}%;top:calc(${y}px*var(--s));width:${w / 4.02}%;height:calc(${h}px*var(--s))" aria-label="${to}"></button>`).join('')}</div>`;
+    view.innerHTML = `<div class="content"><img src="app/${key}.jpg" alt="">${s.hs.map(([x, y, w, h, to]) => `<button class="hs" data-go="${to}" style="left:${x / 4.02}%;top:calc(${y}px*var(--s));width:${w / 4.02}%;height:calc(${h}px*var(--s))" aria-label="${to}"></button>`).join('')}</div>`;
     view.scrollTop = 0; scr.restart && scr.restart(); sb.classList.toggle('light', !!s.light);
     tabs.forEach((t, i) => t.classList.toggle('on', i === s.tab)); scr.dataset.screen = key;
   };
@@ -413,7 +413,7 @@ hot(744, 16114, 430, 900, 'home', '홈 화면 프로토타입 열기');
     el('div', 'learn-tile abs ' + className, { left: px(x), top: px(y), width: px(width), height: px(height) }, parent);
   const showingImage = (parent, file, className = '') => {
     const image = el('img', className, {}, parent);
-    image.src = `assets/showing/${file}.webp`;
+    image.src = `showing/${file}.webp`;
     image.alt = '';
     return image;
   };
@@ -449,7 +449,7 @@ hot(744, 16114, 430, 900, 'home', '홈 화면 프로토타입 열기');
   showingImage(cockpit, 'learn-cockpit');
 
   const footer = el('img', 'footer-wordmark abs', { left: px(173.26), top: px(21807 - B3Y) }, B3);
-  footer.src = 'assets/showing/footer-wordmark.svg';
+  footer.src = 'showing/footer-wordmark.svg';
   footer.alt = 'POISE';
 }
 
